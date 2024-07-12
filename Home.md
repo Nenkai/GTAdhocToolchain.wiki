@@ -12,6 +12,7 @@ This wiki is mainly for the compiler itself.
 
 * [Adhoc Project (.yaml) Format](wiki/Adhoc-Project-(.yaml)-Format)
 * [Builtin Macros](wiki/Builtin-Macros)
+* [Language Features](https://github.com/Nenkai/GTAdhocToolchain/blob/master/LANGUAGE_SPECIFICATION.md)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
