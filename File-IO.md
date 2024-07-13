@@ -54,9 +54,11 @@ foreach (var file in files)
 }
 ```
 
-### Copying/Removing Files/Directories
+### Creating/Copying/Removing Files/Directories
 
 ```c
+pdistd::MakeDirectory(dir, recursive);
+pdistd::MakeDirectoryForFile(file_path);
 pdistd::CopyFile(source, destination);
 pdistd::RemoveFile(file);
 pdistd::RemoveDirectory(directory, true); // second argument is recursive.
