@@ -63,3 +63,8 @@ pdistd::CopyFile(source, destination);
 pdistd::RemoveFile(file);
 pdistd::RemoveDirectory(directory, true); // second argument is recursive.
 ```
+
+### Get Disk/Mount Free Size
+```c
+var size_left = pdistd::GetDiskFreeSize(path);
+```
