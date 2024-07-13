@@ -16,16 +16,17 @@ This wiki is mainly for the compiler & language itself.
 
 ## Useful APIs
 
+* [Compression API](wiki/Compression-API)
 * [Date/Time API](wiki/date-time-api)
-* [Random Number API](wiki/random-number-api)
+* [Dynamic Resource API](wiki/Dynamic-Resource-API)
 * [File IO](wiki/File-io)
-* [XML API](wiki/xml-api)
-* [System Dialog API](wiki/System-Dialog-API)
+* [Hashing/Crypto API](wiki/Hashing-Crypto-API)
 * [Locale/Language API](wiki/Locale-Language-API)
 * [Network Interface API](wiki/Network-Interface-API)
-* [Hashing/Crypto API](wiki/Hashing-Crypto-API)
-* [Compression API](wiki/Compression-API)
-* [Dynamic Resource API](wiki/Dynamic-Resource-API)
+* [Random Number API](wiki/random-number-api)
+* [Sqlite API](wiki/sqlite-api)
+* [System Dialog API](wiki/System-Dialog-API)
+* [XML API](wiki/xml-api)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
