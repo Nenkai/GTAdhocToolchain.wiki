@@ -14,6 +14,9 @@ This wiki is mainly for the compiler & language itself.
 * [Adhoc Project (.yaml) Format](wiki/Adhoc-Project-(.yaml)-Format)
 * [Builtin Macros](wiki/Builtin-Macros)
 
+## Useful Pages
+* [Gotchas](wiki/Gotchas)
+
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
 * [GT6 Adhoc API](https://nenkai.github.io/GTAdhocAPI/html/index.html) - ([Repo](https://github.com/Nenkai/GTAdhocAPI)) - many applies to GT5
