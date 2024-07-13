@@ -15,6 +15,7 @@ This wiki is mainly for the compiler & language itself.
 * [Builtin Macros](wiki/Builtin-Macros)
 
 ## Useful Pages
+* [Useful Things](wiki/Useful-Things)
 * [Gotchas](wiki/Gotchas)
 
 ## Other Links
