@@ -1,4 +1,8 @@
-# Introduced or changed with Adhoc
+# Adhoc Language Features
+
+> [!NOTE]
+> Assume we are starting from Javascript/Python, which is the closest to adhoc.
+
 ## Nulls: `null` = `nil`
 Every dereferenced value is a `nil`, instead of a `null`.
 
@@ -256,7 +260,11 @@ module RootModule
 }
 ```
 
-## Async/Await (GT6 and above)
+## Async/Await
+
+> [!NOTE]
+> GT6 and above.
+
 ```js
 async function myAsyncFunction() // Must mark as async
 {
@@ -333,7 +341,11 @@ module `my module`
 }
 ```
 
-## Delegates (GT Sport and above)
+## Delegates
+
+> [!NOTE]
+> GT Sport and above.
+
 ```cs
 function myFunc()
 {
@@ -346,10 +358,51 @@ return myDelegate(); // "hello world"
 ```
 
 ## Pass by reference
-[TODO]
+```c
+function getXY(x_ref, y_ref) // Common practice is to add the `_ref` suffix OR (less common) `ref_` prefix.
+{
+   *x_ref = 1;
+   *y_ref = 1;
+}
+
+var x, y;
+getXY(&x, &y);
+
+// x = 1, y = 1
+```
+
+Note that you can also pass attributes/statics i.e `&myobject.myattr` or even array elements i.e `&MyArray[0]`.
 
 ## Object Selectors
-[TODO]
+
+> [!WARNING]
+> This one is still sort of unclear.
+
+This feature seems to allow calling grabbing method/attribute references using the `.*` operator.
+
+`scripts/gt5/UsedCarList.ad`
+
+```js
+method __get_elem__(i)
+{
+    return *(self.*attr_map[i]);
+}
+
+method __set_elem__(i, val)
+{
+    self.*attr_map[i] = val;
+}
+```
+
+`projects/gt5/arcade/CarRoot.ad`
+```js
+var delay_load_complete = method(context)
+{
+    self.Info::FadeEffect.start();
+}
+
+self.Info::tuner_logo.on_delay_load_complete = *self.*delay_load_complete;
+```
 
 ## Not supported
 * Anything modern ECMAScript-ish features (arguably not needed).
