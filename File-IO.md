@@ -1,0 +1,39 @@
+## File IO
+
+>[!WARNING]
+>This API was introduced **after GT4**.
+
+### Check file exists
+```c
+if (pdistd::ReadFile(path))
+{
+    // File exists
+}
+```
+
+### Reading Files
+
+```c
+var st = main::pdistd::ReadFile(path);
+if (st["result"] == pdistd::FileError::OK)
+{
+    var buf = st["buffer"];
+    // Do something with the buffer...
+}
+```
+
+### Get File Info
+```c
+var st = pdistd::GetFileStatus(path);
+st["result"] // Result
+st["size"] // File Size
+st["_time"] // Datetime
+```
+
+### Copying/Removing Files/Directories
+
+```c
+pdistd::CopyFile(source, destination);
+pdistd::RemoveFile(file);
+pdistd::RemoveDirectory(directory, true); // second argument is recursive.
+```
