@@ -40,7 +40,7 @@ var pi = StaticModule["PI"];
 pdistd::MPjson::Encode(/* ... */);
 ```
 
-If you need to use something from the global modules/top-level and ignore current module scope, you can use the `::` operator (similar to C's scope resolution operator):
+If you need to use something from the global modules/top-level and ignore current module scope, you can use the `::` operator prefix (similar to C++'s [scope resolution operator](https://learn.microsoft.com/en-us/cpp/cpp/scope-resolution-operator)):
 ```js
 static x = 1;
 
