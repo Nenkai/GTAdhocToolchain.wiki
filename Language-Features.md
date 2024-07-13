@@ -40,6 +40,17 @@ var pi = StaticModule["PI"];
 pdistd::MPjson::Encode(/* ... */);
 ```
 
+If you need to use something from the global modules/top-level and ignore current module scope, you can use the `::` operator (similar to C's scope resolution operator):
+```js
+static x = 1;
+
+function test_func()
+{
+    var x = 2;
+    print ::x; // would print 1
+}
+```
+
 ### Attributes
 Properties are called attributes in adhoc. They are defined with the `attribute` keyword, just like how you would declare a `var` or `static`.
 
