@@ -19,6 +19,7 @@ This wiki is mainly for the compiler & language itself.
 * [File IO](wiki/File-io)
 * [XML API](wiki/xml-api)
 * [Date/Time API](wiki/date-time-api)
+* [Random Number API](wiki/random-number-api)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
