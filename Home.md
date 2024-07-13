@@ -6,7 +6,7 @@ To get familiar with Adhoc, **check the dedicated page on the [GT Modding Hub](h
 
 For an example of adhoc source code refer to [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc).
 
-This wiki is mainly for the compiler itself.
+This wiki is mainly for the compiler & language itself.
 
 ## Table of Contents
 
