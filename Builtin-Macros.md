@@ -60,7 +60,7 @@ Used for `mScrollClip.scroll_mode`.
 ---
 
 ### Controls
-#### PS3 PAD Controls
+#### PS3 Pad Controls
 
 * CELL_PAD_CTRL_L3_LEFT (`0xFF51`)
 * CELL_PAD_CTRL_L3_UP (`0xFF52`)
@@ -96,8 +96,8 @@ Used for `mScrollClip.scroll_mode`.
 * PS2_PAD_CTRL_SQUARE (`0xFFBF`)
 * PS2_PAD_CTRL_TRIANGLE (`0xFFBE`)
 * PS2_PAD_CTRL_CIRCLE (`0xFF1B`)
-* PS2_PAD_CTRL_SELECT", $"(`0xFF63`)
-* PS2_PAD_CTRL_START", $"(`0xFF8D`)
+* PS2_PAD_CTRL_SELECT", (`0xFF63`)
+* PS2_PAD_CTRL_START", (`0xFF8D`)
 * PS2_PAD_CTRL_L1 (`0xFFC8`)
 * PS2_PAD_CTRL_L2 (`0xFFC9`)
 * PS2_PAD_CTRL_R1 (`0xFFD2`)
