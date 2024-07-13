@@ -21,6 +21,7 @@ This wiki is mainly for the compiler & language itself.
 * [File IO](wiki/File-io)
 * [XML API](wiki/xml-api)
 * [System Dialog API](wiki/System-Dialog-API)
+* [Hashing/Crypto API](wiki/Hashing-Crypto-API)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
