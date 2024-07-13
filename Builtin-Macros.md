@@ -4,6 +4,7 @@
 
 * `ROOT` - Root Name (for project compilation)
 * `PROJECT` - Project Name (for project compilation)
+* `IMPL` - Get root impl (for project compilation, used in GT Sport)
 * `__LINE__` - Current Line Number
 * `__FILE__` - Current Source File
 * `__DATE__` - Compile Date
