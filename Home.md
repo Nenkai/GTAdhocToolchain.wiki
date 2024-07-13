@@ -20,6 +20,7 @@ This wiki is mainly for the compiler & language itself.
 * [Random Number API](wiki/random-number-api)
 * [File IO](wiki/File-io)
 * [XML API](wiki/xml-api)
+* [System Dialog API](wiki/System-Dialog-API)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
