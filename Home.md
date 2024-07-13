@@ -24,6 +24,7 @@ This wiki is mainly for the compiler & language itself.
 * [Locale/Language API](wiki/Locale-Language-API)
 * [Network Interface API](wiki/Network-Interface-API)
 * [Hashing/Crypto API](wiki/Hashing-Crypto-API)
+* [Compression API](wiki/Compression-API)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
