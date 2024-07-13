@@ -22,6 +22,15 @@ if (st["result"] == pdistd::FileError::OK)
 }
 ```
 
+### Writing Files
+```c
+var str = "hello";
+if (pdistd::WriteFile(path, str))
+{
+    // ...
+}
+```
+
 ### Get File Info
 ```c
 var st = pdistd::GetFileStatus(path);
