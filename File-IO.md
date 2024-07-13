@@ -39,6 +39,21 @@ st["size"] // File Size
 st["_time"] // Datetime
 ```
 
+### Listing Directory Files
+
+```c
+var files = pdistd::GetFileEntries(dir);
+if (files == nil)
+   return;
+
+foreach (var file in files)
+{
+    var is_dir = entry["type"] == "DIRECTORY";
+    var is_file = entry["type"] == "REGULAR";
+    // ...
+}
+```
+
 ### Copying/Removing Files/Directories
 
 ```c
