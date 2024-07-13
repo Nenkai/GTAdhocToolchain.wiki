@@ -10,9 +10,9 @@ This wiki is mainly for the compiler itself.
 
 ## Table of Contents
 
+* [Language Features](wiki/Language-Features)
 * [Adhoc Project (.yaml) Format](wiki/Adhoc-Project-(.yaml)-Format)
 * [Builtin Macros](wiki/Builtin-Macros)
-* [Language Features](wiki/Language-Features)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
