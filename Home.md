@@ -14,7 +14,14 @@ This wiki is mainly for the compiler & language itself.
 * [Adhoc Project (.yaml) Format](wiki/Adhoc-Project-(.yaml)-Format)
 * [Builtin Macros](wiki/Builtin-Macros)
 
+## Other Links
+* [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
+* [GT6 Adhoc API](https://nenkai.github.io/GTAdhocAPI/html/index.html) - ([Repo](https://github.com/Nenkai/GTAdhocAPI)) - many applies to GT5
+
 ## Useful APIs
+
+> [!NOTE]
+> These were mostly introduced after GT4.
 
 * [Compression API](wiki/Compression-API)
 * [Date/Time API](wiki/date-time-api)
@@ -28,7 +35,3 @@ This wiki is mainly for the compiler & language itself.
 * [System Dialog API](wiki/System-Dialog-API)
 * [XML API](wiki/xml-api)
 * [Utils (PDI Standard)](wiki/Utils-(PDI-Standard))
-
-## Other Links
-* [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
-* [GT6 Adhoc API](https://nenkai.github.io/GTAdhocAPI/html/index.html) - ([Repo](https://github.com/Nenkai/GTAdhocAPI)) - many applies to GT5
