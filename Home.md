@@ -27,7 +27,7 @@ This wiki is mainly for the compiler & language itself.
 * [Sqlite API](wiki/sqlite-api)
 * [System Dialog API](wiki/System-Dialog-API)
 * [XML API](wiki/xml-api)
-* [Utils (PDI Standard)](wiki/utils-pdistandard)
+* [Utils (PDI Standard)](wiki/Utils-(PDI-Standard))
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
