@@ -1,7 +1,7 @@
 # Sqlite API
 
-> [!NOTE]
-> GT6 and above
+> [!WARNING]
+> GT6 and above.
 
 [< MSqlite Reference Class >](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1_m_sqlite.html)
 
