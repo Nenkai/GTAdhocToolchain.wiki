@@ -17,6 +17,7 @@ This wiki is mainly for the compiler & language itself.
 ## Useful APIs
 
 * [File IO](wiki/File-io)
+* [XML API](wiki/xml-api)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
