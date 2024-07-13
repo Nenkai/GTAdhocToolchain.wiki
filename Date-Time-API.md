@@ -3,7 +3,7 @@
 >[!WARNING]
 >This API was introduced **after GT4**.
 
-[**< Reference Class >**](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1_m_time.html)
+[**< MTime Reference Class >**](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1_m_time.html)
 
 ## Get Current Time
 ```c
