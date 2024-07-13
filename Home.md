@@ -22,6 +22,7 @@ This wiki is mainly for the compiler & language itself.
 * [XML API](wiki/xml-api)
 * [System Dialog API](wiki/System-Dialog-API)
 * [Locale/Language API](wiki/Locale-Language-API)
+* [Network Interface API](wiki/Network-Interface-API)
 * [Hashing/Crypto API](wiki/Hashing-Crypto-API)
 
 ## Other Links
