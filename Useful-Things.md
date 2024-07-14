@@ -1,5 +1,3 @@
-# Useful Things
-
 ## Calling a function with a delay
 
 ```c
