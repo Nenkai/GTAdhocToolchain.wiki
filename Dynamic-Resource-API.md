@@ -1,5 +1,3 @@
-# Dynamic Resource API
-
 Sets/Gets engine dynamic resources.
 
 Valid Values (GT6):
