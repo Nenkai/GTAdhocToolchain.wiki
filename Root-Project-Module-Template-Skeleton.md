@@ -1,5 +1,3 @@
-# Root/Project Module Template/Skeleton
-
 ## Root Module Skeleton
 
 Refer to `SequenceUtil.ad` for implementation details.
