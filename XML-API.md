@@ -1,5 +1,3 @@
-# XML API
-
 >[!WARNING]
 >This API was introduced **after GT4**.
 
