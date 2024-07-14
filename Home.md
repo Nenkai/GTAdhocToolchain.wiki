@@ -1,5 +1,3 @@
-# Index
-
 Welcome to the GTAdhocToolchain wiki!
 
 To get familiar with Adhoc, **check the dedicated page on the [GT Modding Hub](https://nenkai.github.io/gt-modding-hub/concepts/adhoc/adhoc/).**
