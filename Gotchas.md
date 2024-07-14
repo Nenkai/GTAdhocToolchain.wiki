@@ -1,5 +1,3 @@
-# Gotchas
-
 ## Event Results
 
 **Always** return `EVENTRESULT` in UI related event functions as the engine expects for:
