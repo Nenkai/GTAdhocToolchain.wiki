@@ -1,5 +1,3 @@
-# Sqlite API
-
 > [!WARNING]
 > GT6 and above.
 
