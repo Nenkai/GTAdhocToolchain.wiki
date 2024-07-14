@@ -47,6 +47,15 @@ manager.translate(category, key);
 
 ## UI
 
+### Iterating through widget composites (lists)
+
+```c
+for (var it = <widget>.first; it != nil; it = it.next_widget)
+{
+    // ...
+}
+```
+
 ### Setting Focus on a Widget
 ```c
 <module>.setFocus(widget); // example: ROOT.setFocus(my_widget);
