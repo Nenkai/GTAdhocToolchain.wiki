@@ -1,5 +1,3 @@
-## File IO
-
 >[!WARNING]
 >This API was introduced **after GT4**.
 
