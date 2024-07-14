@@ -1,5 +1,3 @@
-# Adhoc Language Features
-
 > [!NOTE]
 > Assume we are starting from Javascript/Python, which is the closest to adhoc.
 
