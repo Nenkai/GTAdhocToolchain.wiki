@@ -1,5 +1,3 @@
-# Adhoc Project (.yaml) Format
-
 ## Root
 
 | Name                   | Type          | Required | Description  |
