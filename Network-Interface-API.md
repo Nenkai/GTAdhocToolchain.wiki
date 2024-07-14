@@ -1,5 +1,3 @@
-# Network Interface API
-
 [< MNetworkInterface Reference Class >](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1_m_network_interface.html)
 
 ## Get Connected to Internet
