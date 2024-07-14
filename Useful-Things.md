@@ -30,93 +30,32 @@ DialogUtil::openConfirmDialog(context, DialogUtil::..., message);
 CursorUtil::setCursor(context, cursor_name);
 ```
 
-## Simple Project Module Skeleton
+## Localized Text
 
-Refer to `SequenceUtil.ad` for implementation details.
-
+#### GT5
 ```c
-module MyProject
-{
-    function onLoad(update_context)
-    {
-        // Entrypoint-loading of the project
-        update_context.createRenderContext(1);
-        var render_context = update_context.getRenderContext(0);
+// GT4/5
+// Get the specified string at specified category & key
+context.translate(category, key); 
 
-        // Go to a page/root
-        // GT4
-        render_context.startPage(LoadRoot)
-   
-        // GT5/6
-        // Using open
-        <root>.open(render_context);
-
-        // Using SequenceUtil
-        SequenceUtil::startPageSimple(render_context, root1, root2);
-    }
-
-    // Optional
-    function onRealize(manager)
-    {
-
-    }
-
-    // Optional
-    function onDestroy(manager)
-    {
-
-    }
-}
+// Page & category are combined i.e MyRoot::MyCategory)
+context.translate(page, category, mode);
 ```
 
-## Root Module Skeleton
+#### GT6
+```c
+manager.translate(category, key);
+```
 
-Refer to `SequenceUtil.ad` for implementation details.
+## UI
+
+### Setting Focus on a Widget
+```c
+<module>.setFocus(widget); // example: ROOT.setFocus(my_widget);
+```
+
+### Waiting
 
 ```c
-module MyRoot
-{
-    function open(context)
-    {
-        // Sets the current page
-        SequenceUtil::startPage(context, ROOT);
-
-        // Pushes the page
-        SequenceUtil::pushPage(context, ROOT);
-
-        // Return a result here if needed
-    }
-
-    function close(cotnext)
-    {
-        // if the page was pushed, you might wanna pop it
-        SequenceUtil::popPage(context, ROOT);
-    }
-
-    // Initialize widget data/state for the root here.
-    method onInitialize(context)
-    {
-        
-    }
-
-    // Clean up widgets here.
-    method onFinalize(context)
-    {
-
-    }
-
-    // Optional, handling keys
-    method onKeyPress(context, event)
-    {
-        return EVENTRESULT_CONTINUE;
-    }
- 
-    // Optional
-    method onCancel(context)
-    {
-        main::sound.play("cancel");
-        self.close(context);
-        return EVENTRESULT_FILTER;
-    }
-}
+context.wait(seconds_float) // example: 0.5
 ```
