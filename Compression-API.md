@@ -1,5 +1,3 @@
-# Compression API
-
 ## Deflate (Compress)
 ```c
 var blob = pdistd::MBlob(data);
