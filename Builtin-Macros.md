@@ -1,5 +1,3 @@
-# Builtin Macros
-
 ## Special Compiler Macros
 
 * `ROOT` - Root Name (for project compilation)
