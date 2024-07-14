@@ -1,5 +1,3 @@
-# System Dialog API
-
 >[!NOTE]
 >Possibly only used on PS3. Makes uses of `cellMsgDialogOpen2`
 
