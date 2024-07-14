@@ -17,6 +17,7 @@ This wiki is mainly for the compiler & language itself.
 ## Useful Pages
 * [Useful Things](wiki/Useful-Things)
 * [Gotchas](wiki/Gotchas)
+* [Root/Project Module Template/Skeleton](wiki/Root-Project-Module-Template-Skeleton)
 
 ## Other Links
 * [OpenAdhoc](https://github.com/Nenkai/OpenAdhoc)
