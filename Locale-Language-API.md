@@ -1,5 +1,3 @@
-# Locale/Language API
-
 [< MLocale Reference Class >](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1_m_locale.html)
 
 ## Get Current Language
