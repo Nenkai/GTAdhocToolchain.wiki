@@ -1,5 +1,3 @@
-# Random API
-
 [< MRandom Reference Class >](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1_m_random.html)
 
 ## Getting Random Integer
