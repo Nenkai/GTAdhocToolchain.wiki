@@ -1,5 +1,3 @@
-# Utils (PDI Standard)
-
 [< Reference Module >](https://nenkai.github.io/GTAdhocAPI/html/classpdistd_1_1____module____.html)
 
 ## Get Player Name (Console)
