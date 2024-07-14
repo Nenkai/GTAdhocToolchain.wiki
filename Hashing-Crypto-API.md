@@ -1,5 +1,3 @@
-# Hashing/Crypto APIs
-
 ## CRC32 Hash
 ```c 
 var crc32 = pdistd::CRC32(data);
