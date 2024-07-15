@@ -2,16 +2,24 @@
 
 **Always** return `EVENTRESULT` in UI related event functions as the engine expects for:
 
-* `onActivate`
-* `onCancel`
 * `onKeyPress`
 * `onKeyRelease`
-* `onFocusEnter`
-* `onFocusLeave`
-* `onTextInput`
-* `onValueChanged`
+* `onButtonPress` (not seen used)
+* `onButtonRelease` (not seen used)
 * `onEnter`
 * `onLeave`
+* `onActivate`
+* `onCancel`
+* `onFocusEnter`
+* `onFocusLeave`
+* `onTextOpen` (>GT4)
+* `onTextClose` (>GT4)
+* `onTextInput` (>GT4)
+
+Uncertain if using event results:
+* `onVisibleNotify`
+* `onFocusNotify`
+* `onValueChanged`
 
 And potentially more.
 
