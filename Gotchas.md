@@ -1,6 +1,13 @@
 ## Event Results
 
-**Always** return `EVENTRESULT` in UI related event functions as the engine expects for:
+This is crucial and used for UI operations/events (onKeyPress, onInitialize, etc).
+
+There are three macros you have to keep in mind:
+* `EVENTRESULT_CONTINUE` - Event will continue to run across other relevant UI widgets. 
+* `EVENTRESULT_STOP` - Other events for this widget will not fire.
+* `EVENTRESULT_FILTER` - Event will be filtered - this specific event will not be passed to any other widgets.
+
+**Always** return it in UI related event functions as the engine expects for:
 
 * `onKeyPress`
 * `onKeyRelease`
