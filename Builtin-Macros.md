@@ -22,9 +22,9 @@
 #### Widget Event Result
 This is crucial and used for UI operations/events (`onKeyPress`, `onInitialize`, etc).
 
-* `EVENTRESULT_CONTINUE` - Event will continue to run across other relevant UI widgets. For instance, if a `onKeyPress` returns this, then another UI component may pick up the event for processing.
-* `EVENTRESULT_STOP` - Event will stop entirely and won't propagate to other relevant UI widgets.
-* `EVENTRESULT_FILTER` - Event will be filtered - specific event (or data) will not be handled by other widgets.
+* `EVENTRESULT_CONTINUE`
+* `EVENTRESULT_STOP`
+* `EVENTRESULT_FILTER`
 
 #### TextFace Colors (used in GT6)
 
