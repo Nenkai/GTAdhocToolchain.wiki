@@ -7,6 +7,7 @@
 |  `base_include_folder` | string        |   **Yes**    | Sets the folder that `include` directives will use.
 |  `output_name`         | string        |   **Yes**    | Sets the output build file (`.adc/.mpackage`) names. i.e `arcade` will output `arcade.adc` and so on.
 |  `version`             | int           |   No         | Sets the adhoc compilation version. **Should always be set anyway, default is 12**. Should match version used by target game (see [builds](https://nenkai.github.io/gt-modding-hub/builds/game_builds/)).
+| `defines`              | List\<string\>  |   No         | List of defines to provide. **The full string is passed to the preprocessor**.
 |  `merge_widget`        | bool          |   No         | Whether to merge all `.mwidget` files for each root into one `.mproject` file. This will build `.mproject` if all `.mwidget` are present.
 |  `serialize_components`| bool          |   No         | Whether to serialize text `.mwidget`s into binary (used for late GT5 & later games).
 |  `serialize_components_version` | int  |   No         | Sets the serialization version of binary `.mwidget` - 0 for GT5, 1 for GT6 **(currently only v1 is supported)**.
