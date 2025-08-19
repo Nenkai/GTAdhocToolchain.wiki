@@ -1,3 +1,5 @@
+The VS Code extension has snippets for all of these.
+
 ## Special Compiler Macros
 
 * `ROOT` - Root Name (for project compilation)
