@@ -616,7 +616,7 @@ This feature seems to allow calling grabbing method/attribute references using t
 ```js
 method __get_elem__(i)
 {
-    return *(self.*attr_map[i]);
+    return self.*attr_map[i];
 }
 
 method __set_elem__(i, val)
