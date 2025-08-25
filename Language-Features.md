@@ -1,17 +1,48 @@
 > [!NOTE]
 > Assume we are starting from Javascript/Python, which is the closest to adhoc.
 
+Most of the syntax has been figured out from (in order of advancements):
+* Adhoc bytecode itself, which is pretty verbose
+* [GTS Closed Beta](https://nenkai.github.io/gt-modding-hub/builds/gt7sp/#gt-sport-closed-beta-test-version), which had some leftover tinyweb scripts in source form
+* GT Sport scripts, which had various asserts, by that point most of the language was figured out
+* GT7, which has an adhoc compiler (albeit without its accompanying preprocessor), which helped figure out most if not all of the rest of the language such as list assignments.
+
+## Basic Things
+
+Things you would expect but will mention just to be sure, the following trivial statements/expressions are allowed:
+
+* Variables, only with the `var` keyword
+* Bool literals
+* Number literals (hex, binary, octal also supported, essentially the majority of the the [javascript spec](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Numbers_and_strings))
+* `if`/`else if`/`else` statements
+* Loop statements (`for`, `while`, `do` ... `while`) with `continue` or `break`
+* Switch statements (with `case`/`default`)
+* Arrays with `[]`
+* Binary operators (`+`, `-`, `/`, `%`, `*`) and `**` (pow)
+* Bitwise operators (`^`, `&`, `|`, `>>`, `<<`, etc)
+* Unary operators (`!`, `~`, `-`, `+`, `++<variable>`, `<variable>++`, `<variable>--`, `--<variable>`)
+* Logical operators `||, `&&`)
+* Strings, essentially the majority of the [javascript spec](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Numbers_and_strings)
+
 ## Nulls: `null` = `nil`
 Every dereferenced value is a `nil`, instead of a `null`.
+
+So always check for `nil`.
+```js
+if (myVariable == nil)
+    return;
+```
 
 ## Modules, Classes, Attributes and Statics
 
 ### Modules & Statics
 Modules have a completely different meaning in Adhoc. Think of them as C++ namespaces, they can be navigated to.
 
-Classes also exist, but are only used to *define* types that inherit from the base Adhoc objects.
+Classes also exist, and are used to *define* types that inherit from a base adhoc object.
 
 Either of them supports functions **and** methods.
+
+Methods are members of a class and requires an instance to be called. Functions are static.
 
 ```js
 module MyModule
@@ -21,7 +52,7 @@ module MyModule
 }
 ```
 
-For statics, the keyword `static` is used. They are accessed in a C++ namespace manner, or through `[]` indexing:
+For static variables, the keyword `static` is used. They are accessed in a C++ namespace manner, or through `[]` indexing:
 ```java
 module StaticModule
 {
@@ -55,6 +86,9 @@ Properties are called attributes in adhoc. They are defined with the `attribute`
 * Without value: `attribute myAttribute` - Will be defaulted to `nil`
 * With value: `attribute myAttribute = []`
 
+> [!NOTE]
+> Attributes with values are only supported in Adhoc Version 7 and above.
+
 ```java
 class Dog
 {
@@ -83,7 +117,7 @@ var obj = MyObject("FooBar");
 ```
 
 To access an attribute:
-```java
+```js
 var name = obj.name;
 ```
 
@@ -103,7 +137,11 @@ class EvenBetterObject : BetterObject
 ```
 
 ### Module Constructors
-Module constructors are completely new in Adhoc. These are mostly used for initializing UI widgets with user data or with UI method events.
+
+> [!NOTE]
+> Adhoc Version 12 and above, but only starting from GT6.
+
+Module constructors are completely new in Adhoc. They are very rarely used, but these are mostly used for initializing UI widgets with user data or with UI method events.
 They allow defining a constructor for any object that will run once the UI system sees a new object registered (i.e `appendChild` onto a composite)
 ```js
 var myObject = someWidget.doCopy();
@@ -128,10 +166,20 @@ var combinedStrings = "hello"
                       "world!";
 
 var interpolated = "hello, %{name}!"; // Notice %, instead of $ in javascript.
+
+// Multi-line strings with interpolation is also supported and will be automatically concatenated.
+var interpolatedWith = "hello"
+                       "world! "
+                       "My name is %{name}!";
 ```
 
 ## Maps
+
+> [!NOTE]
+> Adhoc Version 11 and above.
+
 Maps are Key/Value collections, similar to javascript's map or C#'s dictionaries. Adhoc supports them natively.
+
 ```js
 var myMap = Map();
 var myMap2 = [:]; // Shortcut to creation
@@ -142,8 +190,62 @@ myMap.getMapCount(); // 1
 myMapWithElements.getMapCount(); // 2
 ```
 
+## List Assignments (array/map deconstruction)
+Adhoc has a neat new feature where arrays can be deconstructed into variables directly.
+
+The `|` syntax is used.
+
+```js
+|var one, var two| = [1, 2];
+// one = 1, two = 2
+```
+
+You can also assign into existing variables, module paths, or attributes:
+```js
+attribute myAttribute;
+static MyModule
+{
+    static MyStatic;
+}
+
+|myAttrbibute, MyModule::MyStatic| = [1, 2];
+```
+
+This syntax also supports nested deconstruction using the `{` and `}` syntax within a list assignment (not ever used by the games, but it exists):
+```js
+|var one, {var two, var three}| = [1, [2, 3]];
+// one = 1, two = 2, three = 3
+```
+
+You can also deconstruct one or multiple elements of an array, and the rest of the array into another variable, using the rest `...` syntax:
+```js
+|var one, var two...| = [1, 2, 3];
+// one = 1, two = [2, 3]
+```
+
+### In Functions
+This syntax is also supported in functions. If you define a function as:
+```js
+function myFunction({one, two})
+{
+
+}
+```
+
+And then call it as:
+```js
+myFunction([1, 2]);
+```
+`a` and `b` will be defined as variables of the function and can be used right away.
+
+Note that the rest syntax `...` is still supported here.
+
 ## Foreach
-Adhoc supports `foreach` clauses out of the box.
+
+> [!NOTE]
+> Adhoc version 11 and above.
+
+Adhoc supports `foreach` clauses.
 ```csharp
 var arr = ["one", "two", "three"];
 var combined;
@@ -153,24 +255,37 @@ foreach (var i in arr)
 // combined = "one two three "
 ```
 
-Also works with maps.
+You can also deconstruct arrays/maps in a foreach using the previously mentioned list assignment:
 ```js
 var map = ["Name": "Bob", Age": 18];
-foreach (var [key, value] in map) // Pair deconstruction
+foreach (|var key, var value| in map) // list assignment/deconstruction
 {
     // ...
 }
 ```
 
-## Macros/Preprocessing
-Supported as C supports it
-```c
-#define ADD(x,y) (x+y)
-var val = ADD(5, 6)
+## Native Number Types
+
+By default, number literals are integers, aka `Int`.
+
+You can define various different types of number literals:
+```js
+var myInt = 1; // or Int(1);
+var myUint = 1u; // or UInt(1), 1U
+var myLong = 1l; // or Long(1), 1L
+var myULong = 1ul; // or ULong(1), 1UL
+var myFloat = 1.0; // or Float(1)
+var myDouble = 1.0d; // or Double(1), 1.0D
+var myByte = Byte(1); // signed byte
+var myUByte = UByte(1);
+var myShort = Short(1);
+var myUShort = UShort(1);
 ```
 
-## Native Number Types
-`UInt`, `Long`, `ULong`, `Double` respectively are all natively built-in types starting from GT PSP Adhoc) ontop of `Bool`, `Int`,  `Float`.
+`UInt`, `Long`, `ULong`, `Double` respectively are all natively built-in types starting from GT PSP Adhoc ontop of `Bool`, `Int`, `Float`.
+
+> [!TIP]
+> If you declare a number trivially that will not fit in a `Int`, it will be promoted to the larger integer size, i.e `10000000000` will be compiled as a `Long`.
 
 ## Imports
 Imports are mostly used python-like.
@@ -180,13 +295,60 @@ import myModule::myFunction; // Imports/copies a static/function into the curren
 import myModule::myStatic as obj; // Imports a static into an object.
 ```
 
-## Includes
+## Preprocessor
+
+Adhoc is closer to C in that regard, as it supports a preprocessor out of the box.
+
+### Includes
+
 C-type includes are supported.
 ```c
 #include "projects/gt6/my_project/myinclude.ad"
 ```
 
-## Function Expression Variable Capture
+### Defines/Macros
+```c
+// Trivial define
+#define PI 3.14
+
+// Macro
+#define ADD(x,y) (x+y)
+var val = ADD(5, 6)
+
+// Multi-line macro
+#define HELLO_WORLD() "hello" \
+                      "world";
+```
+
+NOTE: Token concatenation `##` is not supported on this compiler yet.
+
+> [!TIP]
+> A list of builtin defines is available [here](https://github.com/Nenkai/GTAdhocToolchain/wiki/Builtin-Macros).
+
+### Conditions
+`#if`, `#ifdef`, `#elseif`, `#else`, `#endif` are supported.
+```js
+#ifdef DEBUG
+  ...
+#endif
+```
+
+## Function Gotchas
+
+### Default function values
+
+> [!NOTE]
+> Adhoc version 7 and above.
+
+```js
+function myFunction(a = 5) 
+{
+
+}
+```
+
+### Captured Variables
+
 Variables outside function expressions are captured.
 ```js
 var myVariable = 0;
@@ -195,13 +357,32 @@ var myFunc = function (){
 }
 ```
 
+### Arrow Functions
+
+> [!WARNING]
+> **Arrow functions are not supported**, presumably for consistency. Always declare a function with the `function` keyword, and curly brackets.
+
+### Rest Parameters
+
+> [!NOTE]
+> Adhoc version 7 and above.
+
+Identical to javascript except the syntax is swapped around.
+```js
+function myFunction(args...) // Not ...args!
+{
+    ...
+}
+```
+
 ## Code allowed everywhere
 Top level, in module or class bodies, code is allowed everywhere.
+
 ```js
 module MyModule
 {
-    attribute myAttribute = [];
-    myAttribute.push("hello world");
+    static myStaticArray = [];
+    myStaticArray.push("hello world");
 }
 ```
 
@@ -218,7 +399,7 @@ function myFunction()
 ```
 
 ## Undefs
-Undefs let you undefine functions or static symbols.
+Undefs let you undefine functions or static symbols. Very rarely used.
 
 ```js
 function myFunction()
@@ -230,7 +411,8 @@ undef myFunction; // "myFunction" is undefined, now nil if called.
 ```
 
 ## Operator Overloading
-Adhoc supports fully overloading operators.
+Adhoc supports fully overloading operators. Very rarely used, but supported.
+
 ```java
 class OperatorOverloadClassTest
 {
@@ -250,6 +432,44 @@ var obj = MyOperatorOverloadingClass();
 obj += "hello world!";
 // obj.value is now "hello world!"
 ```
+
+List of operators & their names for overriding:
+
+| Internal Name | Operator |
+|---------------|----------|
+| Constructor | `__init__` |
+| Object Creation |  `__new__` |
+| Super (?) | `__super__` |
+| `()` (call) | `__call__`| 
+| Finalizer | `__fini__` |
+| `[]` (getter) | `__get_attr__` |
+| `[]` (setter) | `__set_attr__` |
+| `+` | `__add__`|
+| `-` | `__sub__`|
+| `*` | `__mul__`|
+| `/` | `__div__`|
+| `%` | `__mod__`|
+| `**` | `__pow__`|
+| `~` | `__invert__`|
+| `&` | `__and__`|
+| `\|` | `__or__` |
+| `^` | `__xor__`|
+| `@++` | `__post_incr__`|
+| `@--` | `__post_decr__`|
+| `++@` | `__pre_incr__`|
+| `--@` | `__pre_decr__`|
+| `==` | `__eq__`|
+| `!=` | `__ne__`|
+| `>=` | `__ge__`|
+| `<=` | `__le__`|
+| `<` | `__lt__`|
+| `!` | `__not__`|
+| `<<` | `__lshift__`|
+| `>>` | `__rshift__`|
+| `-@` | `__uminus__`|
+| `+@` | `__uplus__`|
+
+Maybe `__prototype__`, `__module__`, `__method__` based on GT7?
 
 ## Static Scopes
 Static fields can be accessed from any module or class depth.
@@ -282,7 +502,7 @@ async function myAsyncFunction() // Must mark as async
 ```
 
 ## Finalizer Statements
-Finalizer statements allows running code once the current module is finalized/cleaned up.
+Finalizer statements allows running code once the current module is finalized/cleaned up. Rarely used.
 
 ```js
 function func(context)
@@ -304,6 +524,14 @@ Mostly unknown, may be similar to unity's yield statement where the runtime wait
 function func(context)
 {
   yield;
+}
+```
+
+A value can also be passed to it (though purpose unknown):
+```js
+function func(context)
+{
+  yield 1;
 }
 ```
 
@@ -330,17 +558,11 @@ function sum(arg1, arg2)
 call(sum, [9, 10]); // 21
 ```
 
-## Function Rest Parameters
-Identical to javascript except the syntax is swapped around.
-```js
-function myFunction(args...) // Not ...args!
-{
-    ...
-}
-```
-
 ## Identifier Literals
 Identifier literals allow defining identifiers with normally illegal characters incase you have to.
+
+Mostly used for generated code. GT7's `DumpBuiltinModule` function uses this for instance.
+
 ```js
 var `my totally valid identifier` = "hello world";
 
@@ -413,12 +635,35 @@ var delay_load_complete = method(context)
 self.Info::tuner_logo.on_delay_load_complete = *self.*delay_load_complete;
 ```
 
-## Not supported
+## Optional Syntax
+
+> [!NOTE]
+> GT Sport and above.
+
+GT Sport introduced the `JUMP_IF_NIL` and `LOGICAL_OPTIONAL` instructions, which implements the [Optional Chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining) and [Nullish Coalescing](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) features in adhoc.
+
+```js
+var myAttributeValue = myObject?.myAttribute;
+if (myAttributeValue == nil)
+    return;
+```
+
+Also works with arrays and object selectors:
+```
+var myValue = myObject?.*myVariable;
+var myValue2 = myObject?["myAttributeName"];
+```
+
+Nullish coalescing works the same.
+```js
+var myValue = myString ?? "default";
+```
+
+## Not supported from javascript
 * Anything modern ECMAScript-ish features (arguably not needed).
 * `let`, `const` keywords are not implemented.
 * `for..in` and `for..of` are replaced by the much more convenient `foreach`.
 * `===`, `!==` operators
 * Dynamic objects `var obj = {}`
+* Everything else that hasn't been mentioned here.
 
-### And more
-That have yet to be figured.
