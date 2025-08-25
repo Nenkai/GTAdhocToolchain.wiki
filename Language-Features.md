@@ -21,7 +21,7 @@ Things you would expect but will mention just to be sure, the following trivial 
 * Binary operators (`+`, `-`, `/`, `%`, `*`) and `**` (pow)
 * Bitwise operators (`^`, `&`, `|`, `>>`, `<<`, etc)
 * Unary operators (`!`, `~`, `-`, `+`, `++<variable>`, `<variable>++`, `<variable>--`, `--<variable>`)
-* Logical operators `||`, `&&`)
+* Logical operators (`||`, `&&`)
 * Strings, essentially the majority of the [javascript spec](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Numbers_and_strings)
 
 ## Nulls: `null` = `nil`
