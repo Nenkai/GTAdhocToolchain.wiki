@@ -257,7 +257,7 @@ foreach (var i in arr)
 
 You can also deconstruct arrays/maps in a foreach using the previously mentioned list assignment:
 ```js
-var map = ["Name": "Bob", Age": 18];
+var map = ["Name": "Bob", "Age": 18];
 foreach (|var key, var value| in map) // list assignment/deconstruction
 {
     // ...
