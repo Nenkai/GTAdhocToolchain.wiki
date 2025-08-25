@@ -320,7 +320,7 @@ var val = ADD(5, 6)
                       "world";
 ```
 
-NOTE: Token concatenation `##` is not supported on this compiler yet.
+NOTE: Token concatenation `##` is not supported on this toolchain's preprocessor yet.
 
 > [!TIP]
 > A list of builtin defines is available [here](https://github.com/Nenkai/GTAdhocToolchain/wiki/Builtin-Macros).
