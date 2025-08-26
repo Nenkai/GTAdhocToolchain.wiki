@@ -5,7 +5,7 @@ Most of the syntax has been figured out from (in order of advancements):
 * Adhoc bytecode itself, which is pretty verbose
 * [GTS Closed Beta](https://nenkai.github.io/gt-modding-hub/builds/gt7sp/#gt-sport-closed-beta-test-version), which had some leftover tinyweb scripts in source form
 * GT Sport scripts, which had various asserts, by that point most of the language was figured out
-* GT7, which has an adhoc compiler (albeit without its accompanying preprocessor), which helped figure out most if not all of the rest of the language such as list assignments.
+* GT7, which has an adhoc compiler (albeit without its accompanying preprocessor), which helped figure out most if not all of the rest of the language such as list assignments. [Notes here](https://github.com/Nenkai/GTAdhocToolchain/blob/master/docs/GT7CompilerReverseEngineeringNotes.txt).
 
 ## Basic Things
 
