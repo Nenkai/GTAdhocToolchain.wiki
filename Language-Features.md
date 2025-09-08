@@ -684,7 +684,7 @@ Includes and compiles a specified source file into the current body.
 // test.ad is the root of the game volume contents (unless /APP_DATA or other mount points are used)
 ```
 
-### `@link"<file_name>" { <code > }`
+### `@link "<file_name>" { <code > }`
 
 Links specified code into the current compile unit with the specified file name.
 
