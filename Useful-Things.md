@@ -22,7 +22,7 @@ main::sound.play(sfx_name); // i.e "cursor"
 
 ## Disabling/Enable input processing
 
-You can stop input events (like `onKeyPress`, etc by using `MRenderContext.event_mask`:
+You can stop or enable input events (like `onKeyPress`, etc) by using `MRenderContext.event_mask`:
 ```c
 context.event_mask &= ~0x01; // Untoggles bit 0 which is pad 1 (player 1)
 context.event_mask |= 0x02; // Toggles bit 1 which is pad 2 (player 2)
