@@ -1,3 +1,5 @@
+The [Adhoc API](https://nenkai.github.io/GTAdhocAPI/html/index.html) can be very helpful. It's mostly intended for GT5/6 & above but some few things may apply to GT4.
+
 ## Calling a function with a delay
 
 ```c
@@ -17,6 +19,23 @@ context.setTimeOut("myFunctionTimeout", 0.5); // Will be called in 0.5s
 ```c
 main::sound.play(sfx_name); // i.e "cursor"
 ```
+
+## Disabling/Enable input processing
+
+You can stop input events (like `onKeyPress`, etc by using `MRenderContext.event_mask`:
+```c
+context.event_mask &= ~0x01; // Untoggles bit 0 which is pad 1 (player 1)
+context.event_mask |= 0x02; // Toggles bit 1 which is pad 2 (player 2)
+context.event_mask |= 0x04; // Toggles bit 2 for keyboard events
+context.event_mask |= 0x10; // Toggles bit 1 for mouse events (MMotionEvent)
+```
+
+### GT5/6: 
+
+You can also use `MRenderContext.disableInput`/`MRenderContext.enableInput` 
+
+`MRenderContext.filterKeyEvent` is helpful to flush current events if any.
+
 
 ## Opening a dialog
 ```c
