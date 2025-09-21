@@ -27,7 +27,7 @@ You can stop input events (like `onKeyPress`, etc by using `MRenderContext.event
 context.event_mask &= ~0x01; // Untoggles bit 0 which is pad 1 (player 1)
 context.event_mask |= 0x02; // Toggles bit 1 which is pad 2 (player 2)
 context.event_mask |= 0x04; // Toggles bit 2 for keyboard events
-context.event_mask |= 0x10; // Toggles bit 1 for mouse events (MMotionEvent)
+context.event_mask |= 0x10; // Toggles bit 4 for mouse events (MMotionEvent)
 ```
 
 ### GT5/6: 
