@@ -20,7 +20,7 @@ context.setTimeOut("myFunctionTimeout", 0.5); // Will be called in 0.5s
 main::sound.play(sfx_name); // i.e "cursor"
 ```
 
-## Disabling/Enable input processing
+## Disabling/Enable input event pumping/processing
 
 You can stop or enable input events (like `onKeyPress`, etc) by using `MRenderContext.event_mask`:
 ```c
